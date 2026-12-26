@@ -24,13 +24,6 @@
                 "label": "Designed multi-tenant B2B platform for faster enterprise IT approval",
                 "why": "Enterprise clients require data isolation, some also on-premises installs.",
                 "how": "Defined tenant isolation with database per client, designed client integration, built modular monolith with single-command setup, enforced architecture boundaries in CI."
-            },
-            {
-                "value": "minutes",
-                "label": "Rebuilt SAP bill-of-materials import",
-                "before": "4 hours",
-                "why": "Legacy pipeline read and updated data in small batches.",
-                "how": "Traced root cause to small-batch processing, moved to batch loads and dbt transformations, added retries, data tests and atomic table swap."
             }
         ],
         "workingStudent": [
