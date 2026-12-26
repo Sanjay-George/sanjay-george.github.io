@@ -16,6 +16,10 @@
         //     link: "#experience",
         // },
         {
+            name: "Impact",
+            link: "#impact",
+        },
+        {
             name: "Projects",
             link: "#projects",
         },
