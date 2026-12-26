@@ -2,7 +2,7 @@
 
 Visit: https://sanjay-george.github.io/
 
-> Static assets must be built (`npm run build`) before pushing to reflect changes 
+> Pushing to `develop` builds `ui/` and deploys it to GitHub Pages
 
 
 ### Acknowledgement 
