@@ -9,12 +9,6 @@
                     <a href="#about">Career</a>
                 </li>
                 <li
-                    class="text-slate-400 border-b-2 border-transparent
-                    hover:border-slate-400 transition-colors ease-in-out duration-300"
-                >
-                    <a href="#impact">Impact</a>
-                </li>
-                <li
                     class="text-slate-400 border-b-2 border-transparent hover:border-slate-400 transition-colors ease-in-out duration-300"
                 >
                     <a href="#projects">Projects</a>

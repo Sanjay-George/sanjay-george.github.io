@@ -4,11 +4,6 @@
     export let project;
 
     const { demo } = project;
-    const lines = [
-        { key: "why", label: "Why" },
-        { key: "what", label: "What" },
-        { key: "how", label: "How" },
-    ];
 
     let notes = demo.notes.map((note, i) => ({ ...note, n: i + 1 }));
     let nextNumber = notes.length + 1;
@@ -18,7 +13,7 @@
     let text = "";
     let input;
 
-    $: targetLabel = lines.find((line) => line.key === target)?.label;
+    $: targetLabel = demo.site.elements.find((element) => element.key === target)?.label;
 
     function select(n) {
         selected = selected === n ? null : n;
@@ -54,118 +49,130 @@
 
 <div class="frame layout">
     <div class="story">
-        {#each lines as { key, label }}
-            {@const pinned = notes.filter((note) => note.on === key)}
-            <div
-                class="pin"
-                class:has-note={pinned.length}
-                class:active={target === key || pinned.some((note) => note.n === selected)}
-            >
-                <dl>
-                    <dt>{label}</dt>
-                    <dd>{project[key]}</dd>
-                </dl>
-                {#if annotating}
-                    <button
-                        class="cover"
-                        aria-label="Pin a note to “{label}”"
-                        on:click={() => startNote(key)}
-                    ></button>
-                {/if}
-                <div class="badges">
-                    {#each pinned as { n }}
-                        <button
-                            class="badge"
-                            class:active={n === selected}
-                            aria-label="Note {n}"
-                            on:click={() => select(n)}>{n}</button
-                        >
-                    {/each}
-                </div>
-            </div>
-        {/each}
+        <dl><dt>Why</dt><dd>{project.why}</dd></dl>
+        <dl><dt>What</dt><dd>{project.what}</dd></dl>
+        <dl><dt>How</dt><dd>{project.how}</dd></dl>
         <p class="story-foot">
             <span>{project.hint}</span>
             <a href={project.github} target="_blank" rel="noreferrer">GitHub</a>
         </p>
     </div>
 
-    <!-- Modelled on the real companion panel. -->
     <div class="app">
-        <p class="logo">document.io</p>
-        <h3>{demo.title}</h3>
-        <div class="toolbar">
-            <div class="modes">
-                <button
-                    aria-pressed={!annotating}
-                    on:click={() => {
-                        annotating = false;
-                        closeForm();
-                    }}>Read</button
-                >
-                <button aria-pressed={annotating} on:click={() => (annotating = true)}
-                    >Annotate</button
-                >
+        <!-- A made-up website to annotate. -->
+        <div class="backdrop">
+            <div class="site">
+                <p class="address">{demo.site.address}</p>
+                <div class="content">
+                    {#each demo.site.elements as { key, label, text }}
+                        {@const pinned = notes.filter((note) => note.on === key)}
+                        <div
+                            class="pin"
+                            class:has-note={pinned.length}
+                            class:active={target === key ||
+                                pinned.some((note) => note.n === selected)}
+                        >
+                            <p class={key}>{text}</p>
+                            {#if annotating}
+                                <button
+                                    class="cover"
+                                    aria-label="Pin a note to the {label.toLowerCase()}"
+                                    on:click={() => startNote(key)}
+                                ></button>
+                            {/if}
+                            <div class="badges">
+                                {#each pinned as { n }}
+                                    <button
+                                        class="badge"
+                                        class:active={n === selected}
+                                        aria-label="Note {n}"
+                                        on:click={() => select(n)}>{n}</button
+                                    >
+                                {/each}
+                            </div>
+                        </div>
+                    {/each}
+                </div>
             </div>
-            <span class="count">{notes.length} {notes.length === 1 ? "note" : "notes"}</span>
         </div>
 
-        {#if target}
-            <form on:submit|preventDefault={save}>
-                <code>{targetLabel}</code>
-                <input
-                    type="text"
-                    maxlength="80"
-                    autocomplete="off"
-                    aria-label="Your note"
-                    placeholder={demo.placeholder}
-                    bind:this={input}
-                    bind:value={text}
-                    on:keydown={(event) => event.key === "Escape" && closeForm()}
-                />
-                <div class="actions">
-                    <button type="button" on:click={closeForm}>Cancel</button>
-                    <button class="save">Save</button>
+        <!-- Modelled on the real companion panel. -->
+        <div class="panel">
+            <p class="logo">document.io</p>
+            <h3>{demo.title}</h3>
+            <div class="toolbar">
+                <div class="modes">
+                    <button
+                        aria-pressed={!annotating}
+                        on:click={() => {
+                            annotating = false;
+                            closeForm();
+                        }}>Read</button
+                    >
+                    <button aria-pressed={annotating} on:click={() => (annotating = true)}
+                        >Annotate</button
+                    >
                 </div>
-            </form>
-        {:else if annotating}
-            <p class="tip"><b>{demo.tipBold}</b> {demo.tip}</p>
-        {/if}
+                <span class="count">{notes.length} {notes.length === 1 ? "note" : "notes"}</span>
+            </div>
 
-        <ul>
-            {#each notes as note (note.n)}
-                {@const isOpen = note.n === selected}
-                <li class:open={isOpen}>
-                    <button class="note" aria-expanded={isOpen} on:click={() => select(note.n)}>
-                        <span class="number">{note.n}</span>
-                        <b>{note.title}</b>
-                        <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 14 14"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                            aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5" /></svg
-                        >
-                        {#if !isOpen}
-                            <span class="snippet">{note.reply ? "1 reply" : note.body}</span>
+            {#if target}
+                <form on:submit|preventDefault={save}>
+                    <code>{targetLabel}</code>
+                    <input
+                        type="text"
+                        maxlength="80"
+                        autocomplete="off"
+                        aria-label="Your note"
+                        placeholder={demo.placeholder}
+                        bind:this={input}
+                        bind:value={text}
+                        on:keydown={(event) => event.key === "Escape" && closeForm()}
+                    />
+                    <div class="actions">
+                        <button type="button" on:click={closeForm}>Cancel</button>
+                        <button class="save">Save</button>
+                    </div>
+                </form>
+            {:else if annotating}
+                <p class="tip"><b>{demo.tipBold}</b> {demo.tip}</p>
+            {/if}
+
+            <ul>
+                {#each notes as note (note.n)}
+                    {@const isOpen = note.n === selected}
+                    <li class:open={isOpen}>
+                        <button class="note" aria-expanded={isOpen} on:click={() => select(note.n)}>
+                            <span class="number">{note.n}</span>
+                            <b>{note.title}</b>
+                            <svg
+                                width="14"
+                                height="14"
+                                viewBox="0 0 14 14"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5" /></svg
+                            >
+                            {#if !isOpen}
+                                <span class="snippet">{note.reply ? "1 reply" : note.body}</span>
+                            {/if}
+                        </button>
+                        {#if isOpen}
+                            <div class="body">
+                                {#if note.body}<p>{note.body}</p>{/if}
+                                {#if note.reply}
+                                    <p class="reply"><b>{note.reply.by}</b>{note.reply.text}</p>
+                                {/if}
+                                {#if note.mine}
+                                    <button on:click={() => remove(note.n)}>Delete</button>
+                                {/if}
+                            </div>
                         {/if}
-                    </button>
-                    {#if isOpen}
-                        <div class="body">
-                            {#if note.body}<p>{note.body}</p>{/if}
-                            {#if note.reply}
-                                <p class="reply"><b>{note.reply.by}</b>{note.reply.text}</p>
-                            {/if}
-                            {#if note.mine}
-                                <button on:click={() => remove(note.n)}>Delete</button>
-                            {/if}
-                        </div>
-                    {/if}
-                </li>
-            {/each}
-        </ul>
+                    </li>
+                {/each}
+            </ul>
+        </div>
     </div>
 </div>
 
@@ -177,11 +184,55 @@
         --tint: light-dark(#fbf1ec, #37291f);
         --soft: light-dark(#f3f4f6, #303236);
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 400px;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
         min-height: 470px;
     }
 
-    /* The page being annotated */
+    .app {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        font-family: "Instrument Sans", system-ui, sans-serif;
+    }
+
+    /* The website being annotated */
+    .backdrop {
+        padding: 24px 20px;
+        border-right: 1px solid var(--line);
+        background: var(--soft);
+    }
+
+    .site {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+    }
+
+    .address {
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+    }
+
+    .content {
+        display: grid;
+        gap: 34px;
+        justify-items: start;
+        padding: 36px 30px 40px;
+    }
+
+    .heading {
+        font: 600 25px/1.2 Georgia, serif;
+        color: var(--ink);
+    }
+
+    .button {
+        padding: 9px 16px;
+        border-radius: 6px;
+        background: var(--ink);
+        color: var(--bg);
+        font-weight: 600;
+    }
+
     .pin {
         position: relative;
         border-radius: 3px;
@@ -238,8 +289,7 @@
     }
 
     /* The companion panel */
-    .app {
-        font-family: "Instrument Sans", system-ui, sans-serif;
+    .panel {
         padding: 24px 20px;
     }
 
@@ -461,13 +511,7 @@
             min-height: 0;
         }
 
-        .pin {
-            outline: none;
-        }
-
-        .app,
-        .cover,
-        .badges {
+        .app {
             display: none;
         }
     }

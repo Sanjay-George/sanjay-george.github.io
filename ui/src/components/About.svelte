@@ -1,18 +1,24 @@
 <script>
-    import SkillTag from "./SkillTag.svelte";
+    import { impact } from "../content/work.json";
+    import Results from "./Results.svelte";
 
     const about = [
+        {
+            date: "January 2026",
+            title: "Tech Lead at master.ing GmbH",
+            results: impact.techLead,
+        },
         {
             date: "June 2025",
             title: "Service Unit Lead (AI & Research) at newboxes GmbH",
             description:
                 "Led platform architecture and delivery for a fast-growing logistics company. Worked with global teams to streamline operations, reduce manual work, and improve release speed. Helped shape internal practices around testing, CI/CD, and collaboration.",
+            results: impact.serviceUnitLead,
         },
         {
             date: "January 2023",
             title: "Software Engineer at newboxes GmbH",
-            description: "",
-            skills: ["Node.js", "SQL", "Azure", "CI/CD", "Vue", "PHP"],
+            results: impact.softwareEngineer,
         },
         {
             date: "April 2022",
@@ -37,7 +43,6 @@
             title: "Software Engineer at CarTrade Tech",
             description:
                 "Contributed to the development of high-traffic web platforms and helped improve SEO performance and monetization. Collaborated closely with design and product teams to build stable, user-facing features.",
-            skills: [".NET C#", "React", "SQL", "Docker", "Kubernetes"],
         },
     ];
 </script>
@@ -82,23 +87,18 @@
                         >
                             {item.title}
                         </h3>
-                        <p
-                            class="mb-1 mt-3 sm:text-xl font-normal text-slate-400
-                            hover:text-slate-500 transition-colors ease-in-out duration-300"
-                        >
-                            {item.description}
-                        </p>
+                        {#if item.description}
+                            <p
+                                class="mb-1 mt-3 sm:text-xl font-normal text-slate-400
+                                hover:text-slate-500 transition-colors ease-in-out duration-300"
+                            >
+                                {item.description}
+                            </p>
+                        {/if}
 
-                        <div>
-                            {#if item.skills}
-                                {#each item.skills as skill, i}
-                                    <SkillTag
-                                        color={i % 2 !== 0 ? "purple" : "slate"}
-                                        name={skill}
-                                    />
-                                {/each}
-                            {/if}
-                        </div>
+                        {#if item.results}
+                            <Results results={item.results} />
+                        {/if}
                     </li>
                 {/each}
             </ol>

@@ -1,41 +1,38 @@
 {
     "impact": {
-        "kicker": "My Recent",
-        "title": "Impact at Work",
-        "storyLabel": "The story",
-        "results": [
+        "techLead": [
             {
                 "value": "5 min",
-                "label": "Downtime per data import",
-                "before": "was 24 hours",
-                "percentLeft": 0.35,
+                "label": "downtime per data import",
+                "before": "24 hours",
                 "why": "Each monthly import took a cost-management app offline for a whole day.",
                 "what": "Imports now run on a copy while people keep working.",
                 "how": "Blue-green databases, automated with Ansible and checked table by table before the switch."
-            },
+            }
+        ],
+        "serviceUnitLead": [
             {
-                "value": "Under 1 s",
+                "value": "under 1 s",
                 "label": "API response time",
-                "before": "was over 10 s",
-                "percentLeft": 10,
+                "before": "over 10 s",
                 "why": "Key pages of a widely used engineering tool were too slow to work with.",
                 "what": "Fixed the slowest workflows instead of rebuilding the tool.",
                 "how": "Tested against production-sized data, then replaced N+1 ORM queries with raw SQL."
-            },
+            }
+        ],
+        "softwareEngineer": [
             {
                 "value": "$1,500",
-                "label": "Monthly Azure Synapse bill",
-                "before": "was $4,000",
-                "percentLeft": 37.5,
+                "label": "monthly Azure Synapse bill",
+                "before": "$4,000",
                 "why": "A small logistics company was overpaying for its data pipelines, with no clear reason.",
                 "what": "Found the cause and had it fixed within three days, without switching anything off.",
                 "how": "Estimated the cost of each pipeline, then replaced row-by-row inserts with loading whole responses at once."
             },
             {
                 "value": "30 min",
-                "label": "Between checks at key ports",
-                "before": "was about a day",
-                "percentLeft": 2.1,
+                "label": "between checks at key ports",
+                "before": "about a day",
                 "why": "Operators looked up containers on port websites by hand.",
                 "what": "Automated about 80% of the ports. Operators reported 80–90% less time spent checking.",
                 "how": "One Puppeteer runner on Azure Functions, with a small config per site."
@@ -50,24 +47,32 @@
             "why": "Feedback on a web page gets lost in chats and screenshots.",
             "what": "Notes pinned to the exact spot, on any website.",
             "how": "A browser extension that your coding agent can read and answer too.",
-            "hint": "Try it: click any line above.",
+            "hint": "Try it: leave a note on the bakery page.",
             "github": "https://github.com/Sanjay-George/document.io",
             "demo": {
                 "title": "Notes on this page",
-                "tipBold": "Tap Why, What or How",
+                "tipBold": "Click anything on the page",
                 "tip": "to leave a note there.",
                 "placeholder": "Write the note…",
                 "newNote": "You, just now",
+                "site": {
+                    "address": "corner-bakery.example",
+                    "elements": [
+                        { "key": "heading", "label": "Heading", "text": "Fresh bread, every morning" },
+                        { "key": "text", "label": "Text", "text": "Baked at 5, on the shelf by 7." },
+                        { "key": "button", "label": "Button", "text": "Order now" }
+                    ]
+                },
                 "notes": [
                     {
-                        "on": "why",
+                        "on": "text",
                         "title": "Can this be shorter?",
                         "reply": { "by": "Claude Code", "text": "Done. Cut it to one line." }
                     },
                     {
-                        "on": "how",
-                        "title": "Works with your agent",
-                        "body": "It reads your notes, makes the change and replies here."
+                        "on": "button",
+                        "title": "Where does this lead?",
+                        "body": "We don't have an order page yet."
                     }
                 ]
             }
