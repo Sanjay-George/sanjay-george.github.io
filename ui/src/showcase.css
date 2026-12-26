@@ -5,7 +5,6 @@
     --ink: light-dark(#334155, #e8ecf1);
     --mute: light-dark(#64748b, #a3aebd);
     --line: light-dark(#e5e7eb, #44474c);
-    --accent: light-dark(#9333ea, #c084fc);
     color: var(--mute);
     line-height: 1.65;
 }

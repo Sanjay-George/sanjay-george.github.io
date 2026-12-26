@@ -45,8 +45,7 @@
 <section id="about" class="h-fit lg:mb-20">
     <p class="section__text__p1 mb-1">
         <span
-            class="text-transparent bg-clip-text bg-gradient-to-r to-slate-500
-            from-purple-600 dark:to-slate-300">A glimpse at my</span
+            class="font-medium text-accent">A glimpse at my</span
         >
     </p>
     <h1

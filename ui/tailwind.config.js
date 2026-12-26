@@ -39,7 +39,11 @@ export default {
     "size-8",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        accent: "var(--accent)", // set in src/theme.css
+      },
+    },
   },
   plugins: [],
 }

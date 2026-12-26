@@ -1,3 +1,4 @@
+import './theme.css'
 import './app.css'
 import './style.css'
 import './media_queries.css'
