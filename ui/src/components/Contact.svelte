@@ -6,8 +6,7 @@
 <section id="contact">
     <p class="section__text__p1">
         <span
-            class="text-transparent bg-clip-text bg-gradient-to-r to-slate-500
-            from-purple-600 dark:to-slate-300">Get in Touch</span
+            class="font-medium text-accent">Get in Touch</span
         >
     </p>
     <h1
@@ -17,30 +16,27 @@
         Contact Me
     </h1>
     <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-            <a class="text-slate-500" href="mailto:sanjaygeorge16@gmail.com">
-                <EmailIcon size={10} color="slate-400" /></a
+        <a class="contact-info-container group" href="mailto:sanjaygeorge16@gmail.com">
+            <EmailIcon size={10} color="slate-400" />
+            <p
+                class="text-slate-500 dark:text-slate-300 group-hover:text-accent
+                transition-colors ease-in-out duration-300"
             >
-            <p>
-                <a
-                    class="text-slate-500 dark:text-slate-300"
-                    href="mailto:sanjaygeorge16@gmail.com"
-                    >sanjaygeorge16@gmail.com</a
-                >
+                sanjaygeorge16@gmail.com
             </p>
-        </div>
-        <div class="contact-info-container">
-            <a target="_blank" href="https://www.linkedin.com/in/sanjay-george/"
-                ><LinkedInIcon size={10} color="slate-400" /></a
+        </a>
+        <a
+            class="contact-info-container group"
+            target="_blank"
+            href="https://www.linkedin.com/in/sanjay-george/"
+        >
+            <LinkedInIcon size={10} color="slate-400" />
+            <p
+                class="text-slate-500 dark:text-slate-300 group-hover:text-accent
+                transition-colors ease-in-out duration-300"
             >
-            <p>
-                <a
-                    class="text-slate-500 dark:text-slate-300 inline-flex items-center"
-                    target="_blank"
-                    href="https://www.linkedin.com/in/sanjay-george/"
-                    >LinkedIn</a
-                >
+                LinkedIn
             </p>
-        </div>
+        </a>
     </div>
 </section>

@@ -1,0 +1,159 @@
+{
+    "impact": {
+        "techLead": [
+            {
+                "value": "5 min",
+                "label": "Cut downtime for critical SAP import",
+                "before": "24 hours",
+                "why": "Monthly import took cost management solution offline for a whole day, requiring developer effort over weekends.",
+                "how": "Blue-green databases, automated syncs, parity checks and cutover with Ansible, delivered in 4 weeks instead of 2-3 months of rework."
+            },
+            {
+                "value": "under 1 s",
+                "label": "Optimized API response times",
+                "before": "over 7 s",
+                "why": "Widely used engineering tool was nearly unusable on busy days.",
+                "how": "Analyzed slowest workflows with production-scale data, identified root causes, replaced N+1 ORM queries with raw SQL, decoupled UI from backend."
+            },
+            {
+                "label": "Recovered struggling Azure migration, helping secure further packages",
+                "why": "Enterprise client relied on slow on-premises releases, and inherited migration had regressions.",
+                "how": "Triaged regressions, separated application defects from data issues, delegated functional fixes, owned security and infrastructure."
+            },
+            {
+                "label": "Designed multi-tenant B2B platform for faster enterprise IT approval",
+                "why": "Enterprise clients require data isolation, some also on-premises installs.",
+                "how": "Defined tenant isolation with database per client, designed client integration, built modular monolith with single-command setup, enforced architecture boundaries in CI."
+            }
+        ],
+        "workingStudent": [
+            {
+                "value": "$1,500",
+                "label": "Lowered monthly Azure Synapse costs",
+                "before": "$4,000",
+                "why": "Logistics SMB was overpaying for data pipelines, with no known cause.",
+                "how": "Estimated cost per run and component, identified most expensive pipelines, replaced row-by-row inserts with bulk ingestion."
+            },
+            {
+                "value": "every 30 min",
+                "label": "Automated container status checks",
+                "before": "about once a day",
+                "why": "Operators looked up containers on port websites manually.",
+                "how": "Config-driven Puppeteer runner on Azure Functions, automatic retries, failure alerts, covering ~80% of relevant ports."
+            }
+        ],
+        "masters": [
+            {
+                "value": "by 65%",
+                "label": "Cut customer waiting time in thesis prototype",
+                "why": "Manual truck planning could not account for traffic, terminal delays or customer schedules.",
+                "how": "Modeled planning constraints in Timefold, benchmarked optimization algorithms, evaluated against real field data, with same or fewer trucks."
+            }
+        ],
+        "teamLead": [
+            {
+                "value": "under 5",
+                "label": "Reduced open high-severity bugs",
+                "before": "10-15",
+                "why": "Most of the team was new and not used to monitoring logs, so issues went unnoticed.",
+                "how": "Introduced rotating weekly triage owner, daily log reviews, hands-on coaching."
+            },
+            {
+                "label": "Prevented used-car double bookings",
+                "why": "Stock services missed events and let older updates overwrite newer ones.",
+                "how": "Fixed event handling in stock services, timestamp checks, idempotent RabbitMQ consumers."
+            }
+        ],
+        "developmentEngineer": [
+            {
+                "value": "weekly",
+                "label": "Automated bike and car price updates",
+                "before": "every 1-2 months",
+                "why": "Prices were updated manually, or by site-specific crawlers that broke when sites changed even slightly.",
+                "how": "Generic Puppeteer crawler, regex-based price detection, diff-checked selection of page inputs, covering ~80% of manufacturer sites."
+            }
+        ]
+    },
+    "projects": {
+        "kicker": "My Personal",
+        "title": "Projects",
+        "documentIo": {
+            "name": "Document.io",
+            "why": "Feedback on a web page gets lost in chats and screenshots.",
+            "what": "Notes pinned to the exact spot, on any website.",
+            "how": "A browser extension that your coding agent can read and answer too.",
+            "hint": "Try it: leave a note on the bakery page.",
+            "github": "https://github.com/Sanjay-George/document.io",
+            "demo": {
+                "title": "Notes on this page",
+                "tipBold": "Click anything on the page",
+                "tip": "to leave a note there.",
+                "placeholder": "Write the note...",
+                "newNote": "You, just now",
+                "site": {
+                    "address": "corner-bakery.example",
+                    "elements": [
+                        { "key": "heading", "label": "Heading", "text": "Fresh bread, every morning" },
+                        { "key": "text", "label": "Text", "text": "Baked at 5, on the shelf by 7." },
+                        { "key": "button", "label": "Button", "text": "Order now" }
+                    ]
+                },
+                "notes": [
+                    {
+                        "on": "text",
+                        "title": "Can this be shorter?",
+                        "reply": { "by": "Claude Code", "text": "Done. Cut it to one line." }
+                    },
+                    {
+                        "on": "button",
+                        "title": "Where does this lead?",
+                        "body": "We don't have an order page yet."
+                    }
+                ]
+            }
+        },
+        "deliveryPlanner": {
+            "name": "Delivery Planner",
+            "why": "When projects share a team, finish dates are mostly guesses.",
+            "what": "Realistic schedules, and answers to \"what if?\"",
+            "how": "Timefold Solver tries many orders of work and keeps the best. Built with Java and Vue.",
+            "hint": "Try it: who would you hire?",
+            "github": "https://github.com/Sanjay-George/delivery-planner",
+            "demo": {
+                "title": "Sample roadmap",
+                "doneLabel": "Everything done",
+                "busyLabel": "Busiest team",
+                "busyTeam": "Dev",
+                "rows": [
+                    { "name": "Customer portal", "start": "2026-12-07" },
+                    { "name": "Billing", "start": "2026-12-07" },
+                    { "name": "Reporting", "start": "2027-01-07" },
+                    { "name": "Internal tooling", "start": "2026-12-07" }
+                ],
+                "scenarios": [
+                    {
+                        "name": "Base",
+                        "busy": "82%",
+                        "finish": ["2027-02-22", "2027-03-05", "2027-03-19", "2027-03-01"],
+                        "message": "Developers are the busiest, so they hold everything up."
+                    },
+                    {
+                        "name": "+1 Dev",
+                        "busy": "68%",
+                        "change": "-9 working days",
+                        "better": true,
+                        "finish": ["2027-02-12", "2027-02-22", "2027-03-08", "2026-12-18"],
+                        "message": "One more developer finishes all four projects sooner."
+                    },
+                    {
+                        "name": "+1 QA",
+                        "busy": "82%",
+                        "change": "same",
+                        "finish": ["2027-02-22", "2027-03-05", "2027-03-19", "2027-03-01"],
+                        "message": "One more tester changes nothing. Testing was never the bottleneck."
+                    }
+                ]
+            }
+        }
+    }
+}

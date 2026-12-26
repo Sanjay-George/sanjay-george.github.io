@@ -1,0 +1,7 @@
+/* The site's accent color, as light-dark(light mode, dark mode). To switch, uncomment another one. */
+
+:root {
+    --accent: light-dark(#7a2e42, #dfa3b0); /* burgundy */
+    /* --accent: light-dark(#155e6b, #7fc1cc); petrol */
+    /* --accent: light-dark(#3d3f8c, #b1b4ec); deep indigo */
+}
