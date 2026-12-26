@@ -4,45 +4,39 @@
 
     const about = [
         {
-            date: "January 2026",
-            title: "Tech Lead at master.ing GmbH",
+            date: "January 2025",
+            title: "Tech Lead / Senior Software Engineer at newboxes / master.ing GmbH",
+            description:
+                "Set direction for multi-tenant platform. Improved existing tools and delivery reliability, and drove hiring and onboarding. Scoped, built and load-tested RAG-based AI troubleshooting assistant in 4 weeks for under €1,000.",
             results: impact.techLead,
         },
         {
-            date: "June 2025",
-            title: "Service Unit Lead (AI & Research) at newboxes GmbH",
-            description:
-                "Led platform architecture and delivery for a fast-growing logistics company. Worked with global teams to streamline operations, reduce manual work, and improve release speed. Helped shape internal practices around testing, CI/CD, and collaboration.",
-            results: impact.serviceUnitLead,
-        },
-        {
             date: "January 2023",
-            title: "Software Engineer at newboxes GmbH",
-            results: impact.softwareEngineer,
+            title: "Software Engineer (Werkstudent / Intern) at newboxes GmbH",
+            description:
+                "Automated key container logistics operations, integrating live ETAs and deviation alerts for a fleet of 160-200 trucks.",
+            results: impact.workingStudent,
         },
         {
             date: "April 2022",
-            title: "Moved to Germany for Postgraduate Studies",
+            title: "Moved to Germany, Pursued MSc in Applied Computer Science",
             description:
-                "Started pursuing MSc in Applied Computer Science at Hochschule Fulda, focusing on AI, cloud computing, data engineering, and distributed systems, strengthening my technical expertise.",
+                "Studied at Hochschule Fulda, focusing on AI, cloud computing, data engineering, and distributed systems.",
+            results: impact.masters,
         },
         {
-            date: "March 2021",
+            date: "April 2021",
             title: "Team Lead at CarTrade Tech",
             description:
-                "Guided the migration of key systems to modern architecture with high uptime and performance goals. Supported engineers in delivery planning, code standards, and cross-team coordination for large-scale product updates.",
+                "Led team of 8 at BikeWale (1M+ daily users). Scoped its move to a shared lead microservice, delivered with no major defects.",
+            results: impact.teamLead,
         },
-        // {
-        //     date: "March 2021",
-        //     title: "Team Lead (Used Cars Team) at CarTrade Tech",
-        //     description:
-        //         "Launched a new used cars product line, boosting revenue streams. Ensured smooth integration with the platform, maintaining high code quality.",
-        // },
         {
             date: "June 2018",
-            title: "Software Engineer at CarTrade Tech",
+            title: "Software Development Engineer at CarTrade Tech",
             description:
-                "Contributed to the development of high-traffic web platforms and helped improve SEO performance and monetization. Collaborated closely with design and product teams to build stable, user-facing features.",
+                "Refactored business-critical lead flow and its tracking. Raised search traffic and ad revenue by improving Core Web Vitals and ad rendering.",
+            results: impact.developmentEngineer,
         },
     ];
 </script>
@@ -62,13 +56,8 @@
 
     <div class="text-xl sm:border sm:rounded-3xl sm:px-16">
         <div class="my-5 sm:my-10 text-slate-500 dark:text-slate-200">
-            Software Engineer with 7+ years of experience designing scalable,
-            data-driven platforms across logistics, manufacturing, and
-            enterprise domains. I focus on improving architecture, automation,
-            and team productivity through modern engineering practices.
-            <!-- Skilled in leading cross-functional teams, -->
-            <!-- modernizing legacy systems, and applying DevOps and AI-driven -->
-            <!-- practices to build reliable, high-performing applications. -->
+            Software engineer with 7+ years of experience. I build simple, robust
+            systems and foundations other developers build on.
         </div>
         <div>
             <ol class="relative border-s border-slate-200">

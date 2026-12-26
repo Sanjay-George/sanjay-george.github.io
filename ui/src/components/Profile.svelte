@@ -31,7 +31,7 @@
         <p class="section__text__p2 text-slate-400 dark:text-slate-300 mb-1">
             <span class="text-sm font-extralight hidden sm:inline">
                 and I'm a</span
-            > Software Engineer
+            > Software Engineer & Tech Lead
         </p>
 
         <div class="flex justify-center gap-2 lg:mt-12">

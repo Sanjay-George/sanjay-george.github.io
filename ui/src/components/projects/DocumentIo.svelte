@@ -47,7 +47,7 @@
     }
 </script>
 
-<div class="frame layout">
+<div class="layout">
     <div class="story">
         <dl><dt>Why</dt><dd>{project.why}</dd></dl>
         <dl><dt>What</dt><dd>{project.what}</dd></dl>

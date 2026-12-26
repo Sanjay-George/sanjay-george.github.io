@@ -375,7 +375,10 @@ article .icon {
     display: flex;
     justify-content: center;
     flex-direction: column;
-    height: 70vh;
+    height: 100vh;
+    /* Leaves out the browser bars on phones. */
+    height: 100svh;
+    padding-top: 0;
 }
 
 .contact-info-upper-container {
@@ -407,15 +410,4 @@ article .icon {
 
 .email-icon {
     height: 2.5rem;
-}
-
-/* FOOTER SECTION */
-
-footer {
-    height: 26vh;
-    margin: 0 1rem;
-}
-
-footer p {
-    text-align: center;
 }
