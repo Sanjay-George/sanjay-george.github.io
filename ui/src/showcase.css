@@ -1,10 +1,10 @@
 /* Shared by the career results and the Projects section: colours, the why/what/how text and the app window next to it. */
 
 .showcase {
-    --bg: light-dark(#fff, #242424);
-    --ink: light-dark(#334155, #e8ecf1);
-    --mute: light-dark(#64748b, #a3aebd);
-    --line: light-dark(#e5e7eb, #44474c);
+    --bg: #fff;
+    --ink: #334155;
+    --mute: #64748b;
+    --line: #e5e7eb;
     color: var(--mute);
     line-height: 1.65;
 }

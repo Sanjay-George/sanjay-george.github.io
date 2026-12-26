@@ -11,7 +11,7 @@
     </p>
     <h1
         class="title md:mb-5 mt-0 text-3xl font-extrabold md:text-5xl lg:text-6xl
-        text-slate-500 dark:text-slate-200"
+        text-slate-500"
     >
         Contact Me
     </h1>
@@ -19,7 +19,7 @@
         <a class="contact-info-container group" href="mailto:sanjaygeorge16@gmail.com">
             <EmailIcon size={10} color="slate-400" />
             <p
-                class="text-slate-500 dark:text-slate-300 group-hover:text-accent
+                class="text-slate-500 group-hover:text-accent
                 transition-colors ease-in-out duration-300"
             >
                 sanjaygeorge16@gmail.com
@@ -32,7 +32,7 @@
         >
             <LinkedInIcon size={10} color="slate-400" />
             <p
-                class="text-slate-500 dark:text-slate-300 group-hover:text-accent
+                class="text-slate-500 group-hover:text-accent
                 transition-colors ease-in-out duration-300"
             >
                 LinkedIn

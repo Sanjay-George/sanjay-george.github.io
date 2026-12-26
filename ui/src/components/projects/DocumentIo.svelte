@@ -178,11 +178,11 @@
 
 <style>
     .layout {
-        --accent: light-dark(#dd6234, #ee8a60);
-        --accent-text: light-dark(#c4571f, #ee8a60);
-        --on-accent: light-dark(#fff, #242424);
-        --tint: light-dark(#fbf1ec, #37291f);
-        --soft: light-dark(#f3f4f6, #303236);
+        --accent: #dd6234;
+        --accent-text: #c4571f;
+        --on-accent: #fff;
+        --tint: #fbf1ec;
+        --soft: #f3f4f6;
         display: grid;
         grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
         min-height: 470px;
@@ -346,7 +346,7 @@
     }
 
     .modes [aria-pressed="true"] {
-        background: light-dark(#fff, #484b50);
+        background: #fff;
         color: var(--ink);
         box-shadow: 0 1px 2px #14171f1f;
     }

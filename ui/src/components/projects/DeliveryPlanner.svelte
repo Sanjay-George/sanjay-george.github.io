@@ -4,7 +4,7 @@
     const { demo } = project;
     const base = demo.scenarios[0];
     // One colour per scenario, as in the real app.
-    const colors = ["light-dark(#30497d, #a9b6d0)", "#f2842f", "#0d9488"];
+    const colors = ["#30497d", "#f2842f", "#0d9488"];
 
     const DAY = 24 * 60 * 60 * 1000;
     const start = Math.min(...demo.rows.map((row) => Date.parse(row.start)));
@@ -119,10 +119,10 @@
 
 <style>
     .layout {
-        --accent: light-dark(#30497d, #a9b6d0);
-        --soft: light-dark(#f1f5f9, #2e3238);
-        --good: light-dark(#15803d, #6ee7a0);
-        --good-bg: light-dark(#f0fdf4, #22352a);
+        --accent: #30497d;
+        --soft: #f1f5f9;
+        --good: #15803d;
+        --good-bg: #f0fdf4;
         display: grid;
         grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
         min-height: 470px;

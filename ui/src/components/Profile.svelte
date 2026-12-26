@@ -15,7 +15,7 @@
         />
     </div>
     <div class="section__text xl:pt-16">
-        <p class="section__text__p1 text-slate-400 dark:text-slate-300">
+        <p class="section__text__p1 text-slate-400">
             Hello, I'm
         </p>
         <h1
@@ -23,12 +23,12 @@
         >
             <span
                 class="text-transparent bg-clip-text bg-gradient-to-r
-                to-slate-500 from-accent dark:to-slate-300
+                to-slate-500 from-accent
                 ">Sanjay George</span
             >
         </h1>
 
-        <p class="section__text__p2 text-slate-400 dark:text-slate-300 mb-1">
+        <p class="section__text__p2 text-slate-400 mb-1">
             <span class="text-sm font-extralight hidden sm:inline">
                 and I'm a</span
             > Software Engineer & Tech Lead

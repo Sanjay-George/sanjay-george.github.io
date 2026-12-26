@@ -49,13 +49,13 @@
     </p>
     <h1
         class="title sm:mb-7 mt-0 text-3xl font-extrabold
-        md:text-5xl lg:text-6xl text-slate-500 dark:text-slate-200"
+        md:text-5xl lg:text-6xl text-slate-500"
     >
         Career Highlights
     </h1>
 
     <div class="text-xl sm:border sm:rounded-3xl sm:px-16">
-        <div class="my-5 sm:my-10 text-slate-500 dark:text-slate-200">
+        <div class="my-5 sm:my-10 text-slate-500">
             Software engineer with 7+ years of experience. I build simple, robust
             systems and foundations other developers build on.
         </div>
@@ -68,11 +68,11 @@
                             border border-white"
                         ></div>
                         <time
-                            class="text-xs font-extralight leading-none dark:text-slate-50"
+                            class="text-xs font-extralight leading-none"
                             >{item.date}</time
                         >
                         <h3
-                            class="text-xl font-semibold text-slate-900 dark:text-slate-100"
+                            class="text-xl font-semibold text-slate-900"
                         >
                             {item.title}
                         </h3>
