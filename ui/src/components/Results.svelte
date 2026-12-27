@@ -2,11 +2,12 @@
     import { writable } from "svelte/store";
 
     // Shared by every role, so only one result is open at a time.
-    const open = writable(null);
+    export const open = writable(null);
 </script>
 
 <script>
-    import { onMount, tick } from "svelte";
+    import { onMount } from "svelte";
+    import { holdInPlace } from "../lib/holdInPlace.js";
 
     export let results;
 
@@ -14,12 +15,8 @@
     let shown = results.map(() => true);
     let rows = [];
 
-    // Closing a result further up moves the page, so scroll to keep the clicked one in place.
-    async function toggle(i) {
-        const top = rows[i].getBoundingClientRect().top;
-        $open = $open === results[i] ? null : results[i];
-        await tick();
-        scrollBy({ top: rows[i].getBoundingClientRect().top - top, behavior: "instant" });
+    function toggle(i) {
+        holdInPlace(rows[i], () => ($open = $open === results[i] ? null : results[i]));
     }
 
     onMount(() => {
@@ -70,20 +67,20 @@
 
 <style>
     ul {
-        margin-top: 6px;
-        font-size: 16px;
+        padding-left: 20px;
+        font-size: 15px;
     }
 
     li {
         position: relative;
     }
 
-    /* A diamond on the timeline itself, which runs 16px to the left. Roles get a circle. */
+    /* A diamond as the bullet. */
     li::before {
         content: "";
         position: absolute;
         left: -20px;
-        top: 18px;
+        top: 15px;
         width: 7px;
         height: 7px;
         border: 1.5px solid var(--accent);
@@ -102,8 +99,8 @@
         flex-wrap: wrap;
         align-items: baseline;
         column-gap: 12px;
-        min-height: 46px;
-        padding: 8px 0;
+        min-height: 40px;
+        padding: 5px 0;
         text-align: left;
     }
 
@@ -154,16 +151,6 @@
         transform: rotate(45deg);
     }
 
-    /* An underline instead of the shared outline, which draws a box across the timeline. */
-    button:focus-visible {
-        outline: none;
-    }
-
-    button:focus-visible .label {
-        text-decoration: underline 2px var(--accent);
-        text-underline-offset: 5px;
-    }
-
     button:hover .label,
     .open .label {
         color: var(--ink);
@@ -171,20 +158,13 @@
 
     dl {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px 32px;
+        gap: 12px;
         padding: 4px 0 16px;
         font-size: 14px;
     }
 
     dl[hidden] {
         display: none;
-    }
-
-    @media (max-width: 900px) {
-        dl {
-            grid-template-columns: minmax(0, 1fr);
-        }
     }
 
     /* The longest result is wider than the smallest phones. */

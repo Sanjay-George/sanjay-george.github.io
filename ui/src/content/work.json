@@ -45,29 +45,29 @@
         "masters": [
             {
                 "value": "by 65%",
-                "label": "Cut customer waiting time in thesis prototype",
-                "why": "Manual truck planning could not account for traffic, terminal delays or customer schedules.",
+                "label": "Automated truck scheduling in thesis prototype, covering same trips without extra trucks and reducing delays",
+                "why": "Manual truck planning could not account for traffic, terminal delays or varying customer schedules.",
                 "how": "Modeled planning constraints in Timefold, benchmarked optimization algorithms, evaluated against real field data, with same or fewer trucks."
             }
         ],
         "teamLead": [
             {
                 "value": "under 5",
-                "label": "Reduced open high-severity bugs",
+                "label": "Led and mentored team to reduce open high-severity bugs",
                 "before": "10-15",
                 "why": "Most of the team was new and not used to monitoring logs, so issues went unnoticed.",
-                "how": "Introduced rotating weekly triage owner, daily log reviews, hands-on coaching."
+                "how": "Introduced rotating weekly triage owner and daily log reviews, coached team hands-on in analyzing and triaging issues."
             },
             {
-                "label": "Prevented used-car double bookings",
-                "why": "Stock services missed events and let older updates overwrite newer ones.",
-                "how": "Fixed event handling in stock services, timestamp checks, idempotent RabbitMQ consumers."
+                "label": "Drove launch of used-car platform (abSure)",
+                "why": "CarWale was adding used-car buying with inspected vehicles and buyer assurances, starting in 9 cities.",
+                "how": "Led team of 2, prioritized biggest issues, designed idempotent APIs for listing flow, fixed stock sync bugs to prevent double bookings."
             }
         ],
         "developmentEngineer": [
             {
                 "value": "weekly",
-                "label": "Automated bike and car price updates",
+                "label": "Automated bike & car price imports",
                 "before": "every 1-2 months",
                 "why": "Prices were updated manually, or by site-specific crawlers that broke when sites changed even slightly.",
                 "how": "Generic Puppeteer crawler, regex-based price detection, diff-checked selection of page inputs, covering ~80% of manufacturer sites."

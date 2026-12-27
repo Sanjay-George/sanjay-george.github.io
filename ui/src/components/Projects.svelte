@@ -19,7 +19,7 @@
     }
 </script>
 
-<section id="projects" class="showcase h-fit lg:mb-20">
+<section id="projects" class="showcase">
     <SectionHeading kicker={projects.kicker} title={projects.title} />
 
     <div class="tabs" role="tablist" aria-label="{projects.kicker} {projects.title}">

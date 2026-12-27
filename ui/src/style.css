@@ -145,11 +145,14 @@ a {
 /* SECTIONS */
 
 section {
-    padding-top: 4vh;
-    height: 96vh;
+    /* Every section fills the screen, with its content in the middle. */
+    min-height: 100vh;
+    /* Leaves out the browser bars on phones. */
+    min-height: 100svh;
+    align-content: center;
+    padding: 4vh 0;
     margin: 0 8rem;
     box-sizing: border-box;
-    min-height: fit-content;
 }
 
 .section-container {
@@ -162,7 +165,9 @@ section {
     display: flex;
     justify-content: center;
     gap: 5rem;
-    height: 80vh;
+    /* Fills the screen together with the nav. */
+    min-height: 83vh;
+    align-content: normal;
     margin: 0;
     width: 100%;
     align-items: start;
@@ -375,10 +380,6 @@ article .icon {
     display: flex;
     justify-content: center;
     flex-direction: column;
-    height: 100vh;
-    /* Leaves out the browser bars on phones. */
-    height: 100svh;
-    padding-top: 0;
 }
 
 .contact-info-upper-container {

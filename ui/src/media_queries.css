@@ -1,9 +1,4 @@
 @media screen and (max-width: 1536px) {
-    #profile {
-        height: 83vh;
-        margin-bottom: 6rem;
-    }
-
     .about-containers {
         flex-wrap: wrap;
     }
@@ -34,7 +29,6 @@
         display: none;
     }
 
-    section,
     .section-container {
         height: fit-content;
     }
@@ -52,18 +46,9 @@
     .about-containers {
         margin-top: 0;
     }
-
-    #projects {
-        height: fit-content;
-    }
 }
 
 @media screen and (max-width: 640px) {
-
-    #profile {
-        height: 83vh;
-        margin-bottom: 0;
-    }
 
     article {
         font-size: 1rem;

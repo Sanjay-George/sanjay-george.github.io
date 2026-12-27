@@ -1,47 +1,75 @@
 <script>
     import { impact } from "../content/work.json";
-    import Results from "./Results.svelte";
+    import { holdInPlace } from "../lib/holdInPlace.js";
+    import Results, { open } from "./Results.svelte";
 
+    // Oldest first, as the timeline runs from left to right.
     const about = [
         {
-            date: "January 2025",
-            title: "Tech Lead / Senior Software Engineer at newboxes / master.ing GmbH",
+            year: "2018",
+            short: "Developer",
+            title: "Software Development Engineer",
+            place: "CarTrade Tech",
             description:
-                "Set direction for multi-tenant platform. Improved existing tools and delivery reliability, and drove hiring and onboarding. Scoped, built and load-tested RAG-based AI troubleshooting assistant in 4 weeks for under €1,000.",
-            results: impact.techLead,
+                "Refactored business-critical lead flow and its tracking. Raised search traffic and ad revenue by improving Core Web Vitals and ad rendering.",
+            results: impact.developmentEngineer,
         },
         {
-            date: "January 2023",
-            title: "Software Engineer (Werkstudent / Intern) at newboxes GmbH",
-            description:
-                "Automated key container logistics operations, integrating live ETAs and deviation alerts for a fleet of 160-200 trucks.",
-            results: impact.workingStudent,
-        },
-        {
-            date: "April 2022",
-            title: "Moved to Germany, Pursued MSc in Applied Computer Science",
-            description:
-                "Studied at Hochschule Fulda, focusing on AI, cloud computing, data engineering, and distributed systems.",
-            results: impact.masters,
-        },
-        {
-            date: "April 2021",
-            title: "Team Lead at CarTrade Tech",
+            year: "2021",
+            short: "Team Lead",
+            title: "Team Lead",
+            place: "CarTrade Tech",
             description:
                 "Led team of 8 at BikeWale (1M+ daily users). Scoped its move to a shared lead microservice, delivered with no major defects.",
             results: impact.teamLead,
         },
         {
-            date: "June 2018",
-            title: "Software Development Engineer at CarTrade Tech",
+            year: "2022",
+            short: "MSc",
+            title: "MSc Applied Computer Science",
+            place: "Hochschule Fulda",
             description:
-                "Refactored business-critical lead flow and its tracking. Raised search traffic and ad revenue by improving Core Web Vitals and ad rendering.",
-            results: impact.developmentEngineer,
+                "Focused on AI, cloud computing, data engineering, and distributed systems.",
+            results: impact.masters,
+        },
+        {
+            year: "2023",
+            short: "Werkstudent",
+            title: "Software Engineer (Werkstudent / Intern)",
+            place: "newboxes GmbH",
+            description:
+                "Automated key container logistics operations, integrating live ETAs and deviation alerts for a fleet of 160-200 trucks.",
+            results: impact.workingStudent,
+        },
+        {
+            year: "2025",
+            short: "Tech Lead",
+            title: "Tech Lead / Senior Software Engineer",
+            place: "newboxes / master.ing GmbH",
+            description:
+                "Set direction for multi-tenant platform. Improved existing tools and delivery reliability, and drove hiring and onboarding.",
+            results: impact.techLead,
         },
     ];
+    let current = about.length - 1;
+    let timeline;
+
+    function select(i) {
+        holdInPlace(timeline, () => {
+            current = i;
+            $open = null; // An open result would keep its height, even in a hidden role.
+        });
+    }
+
+    function onKeydown(event) {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (!step) return;
+        select((current + step + about.length) % about.length);
+        document.getElementById(`role-${current}`).focus();
+    }
 </script>
 
-<section id="about" class="h-fit lg:mb-20">
+<section id="about">
     <p class="section__text__p1 mb-1">
         <span
             class="font-medium text-accent">A glimpse at my</span
@@ -54,43 +82,139 @@
         Career Highlights
     </h1>
 
-    <div class="text-xl sm:border sm:rounded-3xl sm:px-16">
-        <div class="my-5 sm:my-10 text-slate-500">
+    <div class="showcase max-w-5xl mx-auto">
+        <div class="my-5 sm:my-10 text-xl text-slate-500">
             Software engineer with 7+ years of experience. I build simple, robust
             systems and foundations other developers build on.
         </div>
-        <div>
-            <ol class="relative border-s border-slate-200">
-                {#each about as item}
-                    <li class="mb-6 ml-10 ms-4">
-                        <div
-                            class="absolute w-3 h-3 bg-slate-200 rounded-full mt-1.5 -start-1.5
-                            border border-white"
-                        ></div>
-                        <time
-                            class="text-xs font-extralight leading-none"
-                            >{item.date}</time
-                        >
-                        <h3
-                            class="text-xl font-semibold text-slate-900"
-                        >
-                            {item.title}
-                        </h3>
-                        {#if item.description}
-                            <p
-                                class="mb-1 mt-3 sm:text-xl font-normal text-slate-400
-                                hover:text-slate-500 transition-colors ease-in-out duration-300"
-                            >
-                                {item.description}
-                            </p>
-                        {/if}
 
-                        {#if item.results}
-                            <Results results={item.results} />
-                        {/if}
-                    </li>
-                {/each}
-            </ol>
+        <div class="timeline" role="tablist" aria-label="Career" bind:this={timeline}>
+            {#each about as item, i}
+                <button
+                    role="tab"
+                    id="role-{i}"
+                    aria-controls="role-panel-{i}"
+                    aria-selected={current === i}
+                    tabindex={current === i ? 0 : -1}
+                    on:click={() => select(i)}
+                    on:keydown={onKeydown}
+                >
+                    <span>{item.year}</span>
+                    <span class="dot"></span>
+                    <span class="max-sm:sr-only">{item.short}</span>
+                </button>
+            {/each}
+        </div>
+
+        <div class="roles">
+            {#each about as item, i}
+                <div
+                    class="role"
+                    class:current={current === i}
+                    role="tabpanel"
+                    id="role-panel-{i}"
+                    aria-labelledby="role-{i}"
+                >
+                    <div>
+                        <h3 class="text-xl font-semibold text-slate-900">{item.title}</h3>
+                        <p>{item.place}</p>
+                        <p class="description">{item.description}</p>
+                    </div>
+                    <Results results={item.results} />
+                </div>
+            {/each}
         </div>
     </div>
 </section>
+
+<style>
+    .timeline {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        font-size: 15px;
+        line-height: 28px;
+    }
+
+    /* The line, at the height of the dots. */
+    .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 41px;
+        height: 1px;
+        background: #cbd5e1;
+    }
+
+    .timeline button {
+        display: grid;
+        justify-items: center;
+        align-content: start;
+    }
+
+    .dot {
+        position: relative;
+        width: 13px;
+        height: 13px;
+        margin: 7px 0;
+        border-radius: 50%;
+        background: #cbd5e1;
+        box-shadow: 0 0 0 4px var(--bg);
+        transition:
+            background 0.2s,
+            transform 0.2s;
+    }
+
+    .timeline button:hover {
+        color: var(--ink);
+    }
+
+    .timeline button[aria-selected="true"] {
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    .timeline button[aria-selected="true"] .dot {
+        background: var(--accent);
+        transform: scale(1.3);
+    }
+
+    /* All roles share one cell, so the page keeps its height when switching. */
+    .roles {
+        display: grid;
+        margin: 28px 0 32px;
+    }
+
+    .role {
+        grid-area: 1 / 1;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 8px 24px;
+        align-content: start;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.25s;
+    }
+
+    .role.current {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .role p {
+        font-size: 15px;
+    }
+
+    .role .description {
+        margin-top: 8px;
+        font-size: 16px;
+        color: var(--ink);
+    }
+
+    @media (max-width: 1100px) {
+        .role {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>
