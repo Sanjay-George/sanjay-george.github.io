@@ -81,7 +81,7 @@
             "name": "Document.io",
             "why": "Documentation about web apps gets lost in chats, screenshots, videos, and drifts",
             "what": "You could pin your notes to the source, exact spot, any website.",
-            "how": "Document.io - A browser extension to pin your notes to the element they're about, any site. Works well with your agent harness.",
+            "how": "Document.io - A browser extension to pin your notes to any element, any site. Works well with your agent harness.",
             "hint": "Try it: leave a note on the demo site.",
             "github": "https://github.com/Sanjay-George/document.io",
             "demo": {
