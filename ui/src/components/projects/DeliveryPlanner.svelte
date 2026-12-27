@@ -32,9 +32,11 @@
 
 <div class="layout">
     <div class="story">
+        <div>
+            <h3>{project.name}</h3>
+            <p class="overview">{project.overview}</p>
+        </div>
         <dl><dt>Why</dt><dd>{project.why}</dd></dl>
-        <dl><dt>What If</dt><dd>{project.what}</dd></dl>
-        <dl><dt>How</dt><dd>{project.how}</dd></dl>
         <p class="story-foot">
             <span>{project.hint}</span>
             <a href={project.github} target="_blank" rel="noreferrer">GitHub</a>
@@ -144,7 +146,7 @@
         gap: 12px;
     }
 
-    h3 {
+    .top h3 {
         font-size: 17px;
         font-weight: 700;
         color: var(--ink);

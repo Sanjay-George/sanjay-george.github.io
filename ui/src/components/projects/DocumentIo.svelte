@@ -49,9 +49,11 @@
 
 <div class="layout">
     <div class="story">
+        <div>
+            <h3>{project.name}</h3>
+            <p class="overview">{project.overview}</p>
+        </div>
         <dl><dt>Why</dt><dd>{project.why}</dd></dl>
-        <dl><dt>What If</dt><dd>{project.what}</dd></dl>
-        <dl><dt>How</dt><dd>{project.how}</dd></dl>
         <p class="story-foot">
             <span>{project.hint}</span>
             <a href={project.github} target="_blank" rel="noreferrer">GitHub</a>
@@ -59,7 +61,7 @@
     </div>
 
     <div class="app">
-        <!-- A made-up website to annotate. -->
+        <!-- A stand-in website to annotate, kept grey so the notes stand out. -->
         <div class="backdrop">
             <div class="site">
                 <p class="address">{demo.site.address}</p>
@@ -190,7 +192,7 @@
 
     .app {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
         font-family: "Instrument Sans", system-ui, sans-serif;
     }
 
@@ -221,16 +223,15 @@
     }
 
     .heading {
-        font: 600 25px/1.2 Georgia, serif;
-        color: var(--ink);
+        font-size: 18px;
+        font-weight: 500;
     }
 
     .button {
-        padding: 9px 16px;
+        padding: 8px 16px;
+        border: 1px solid var(--line);
         border-radius: 6px;
-        background: var(--ink);
-        color: var(--bg);
-        font-weight: 600;
+        background: var(--soft);
     }
 
     .pin {
@@ -311,7 +312,7 @@
         transform: rotate(45deg);
     }
 
-    h3 {
+    .panel h3 {
         margin: 10px 0 14px;
         font-size: 17px;
         font-weight: 600;
@@ -361,12 +362,8 @@
         margin-bottom: 8px;
         padding: 11px 13px;
         border-radius: 12px;
-        background: var(--tint);
+        background: var(--soft);
         font-size: 13px;
-    }
-
-    .tip b {
-        color: var(--accent-text);
     }
 
     form {

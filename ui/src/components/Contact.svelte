@@ -4,16 +4,11 @@
 </script>
 
 <section id="contact">
-    <p class="section__text__p1">
-        <span
-            class="font-medium text-accent">Get in Touch</span
-        >
-    </p>
     <h1
         class="title md:mb-5 mt-0 text-3xl font-extrabold md:text-5xl lg:text-6xl
         text-slate-500"
     >
-        Contact Me
+        Get in Touch
     </h1>
     <div class="contact-info-upper-container">
         <a class="contact-info-container group" href="mailto:sanjaygeorge16@gmail.com">

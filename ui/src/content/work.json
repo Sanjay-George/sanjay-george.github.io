@@ -79,10 +79,10 @@
         "title": "Projects",
         "documentIo": {
             "name": "Document.io",
-            "why": "Documentation about web apps gets lost in chats, screenshots, videos, and drifts",
-            "what": "You could pin your notes to the source, exact spot, any website.",
-            "how": "Document.io - A browser extension to pin your notes to any element, any site. Works well with your agent harness.",
-            "hint": "Try it: leave a note on the demo site.",
+            "tagline": "Pin notes to any website",
+            "overview": "A browser extension to pin your notes to any element on any site. Works well with your agent harness.",
+            "why": "Documentation about web apps gets lost in chats, screenshots and videos, and drifts.",
+            "hint": "Try it: leave a note on the sample page.",
             "github": "https://github.com/Sanjay-George/document.io",
             "demo": {
                 "title": "Notes on this page",
@@ -91,11 +91,11 @@
                 "placeholder": "Write the note...",
                 "newNote": "You, just now",
                 "site": {
-                    "address": "corner-bakery.example",
+                    "address": "your-site.example",
                     "elements": [
-                        { "key": "heading", "label": "Heading", "text": "Fresh bread, every morning" },
-                        { "key": "text", "label": "Text", "text": "Baked at 5, on the shelf by 7." },
-                        { "key": "button", "label": "Button", "text": "Order now" }
+                        { "key": "heading", "label": "Heading", "text": "Any website" },
+                        { "key": "text", "label": "Text", "text": "One short line of text." },
+                        { "key": "button", "label": "Button", "text": "Button" }
                     ]
                 },
                 "notes": [
@@ -107,16 +107,16 @@
                     {
                         "on": "button",
                         "title": "Where does this lead?",
-                        "body": "We don't have an order page yet."
+                        "body": "There's no page behind it yet."
                     }
                 ]
             }
         },
         "deliveryPlanner": {
             "name": "Delivery Planner",
+            "tagline": "Plan projects across shared teams",
+            "overview": "A Timefold Solver-based tool that turns project efforts, team bandwidth and epic deadlines into an optimal schedule. Lets you try \"what-if\" scenarios to drive decisions.",
             "why": "When multiple projects share teams, delivery plans tend to be inefficient and finish dates are mostly guesses.",
-            "what": "You could input project efforts, team bandwidth, epic deadlines and get optimized realistic schedules",
-            "how": "Delivery Planner - Timefold Solver-based tool that gives you an optimal schedule and additionally lets you try \"what-if\" scenarios to drive decisions",
             "hint": "Try it: who would you hire?",
             "github": "https://github.com/Sanjay-George/delivery-planner",
             "demo": {

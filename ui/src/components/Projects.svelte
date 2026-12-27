@@ -31,8 +31,11 @@
                 aria-selected={current === id}
                 tabindex={current === id ? 0 : -1}
                 on:click={() => (current = id)}
-                on:keydown={onKeydown}>{project.name}</button
+                on:keydown={onKeydown}
             >
+                <b>{project.name}</b>
+                <span>{project.tagline}</span>
+            </button>
         {/each}
     </div>
 
@@ -45,24 +48,55 @@
 
 <style>
     .tabs {
-        display: flex;
-        justify-content: center;
-        gap: 32px;
-        margin: 28px 0 20px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        max-width: 720px;
+        margin: 28px auto 32px;
     }
 
     button {
-        min-height: 44px;
-        border-bottom: 1px solid transparent;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 14px 20px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        text-align: left;
+        line-height: 1.45;
+        transition: border-color 0.2s;
+    }
+
+    b {
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    span {
+        font-size: 14px;
     }
 
     button:hover {
-        color: var(--ink);
+        border-color: var(--mute);
     }
 
     button[aria-selected="true"] {
-        color: var(--ink);
-        border-color: var(--ink);
+        border-color: var(--accent);
+    }
+
+    button[aria-selected="true"] b {
+        color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+        .tabs {
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 14px;
+        }
     }
 
     [hidden] {
