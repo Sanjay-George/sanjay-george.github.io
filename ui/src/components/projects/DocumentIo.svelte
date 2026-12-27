@@ -189,7 +189,7 @@
         --soft: #f3f4f6;
         display: grid;
         grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-        min-height: 470px;
+        min-height: 29.375rem;
     }
 
     .app {
@@ -200,39 +200,39 @@
 
     /* The website being annotated */
     .backdrop {
-        padding: 24px 20px;
+        padding: 1.5rem 1.25rem;
         border-right: 1px solid var(--line);
         background: var(--soft);
     }
 
     .site {
         border: 1px solid var(--line);
-        border-radius: 10px;
+        border-radius: 0.625rem;
         background: var(--bg);
     }
 
     .address {
-        padding: 9px 14px;
+        padding: 0.5625rem 0.875rem;
         border-bottom: 1px solid var(--line);
-        font-size: 13px;
+        font-size: 0.8125rem;
     }
 
     .content {
         display: grid;
-        gap: 34px;
+        gap: 2.125rem;
         justify-items: start;
-        padding: 36px 30px 40px;
+        padding: 2.25rem 1.875rem 2.5rem;
     }
 
     .heading {
-        font-size: 18px;
+        font-size: 1.125rem;
         font-weight: 500;
     }
 
     .button {
-        padding: 8px 16px;
+        padding: 0.5rem 1rem;
         border: 1px solid var(--line);
-        border-radius: 6px;
+        border-radius: 0.375rem;
         background: var(--soft);
     }
 
@@ -240,7 +240,7 @@
         position: relative;
         border-radius: 3px;
         outline: 1.5px solid transparent;
-        outline-offset: 9px;
+        outline-offset: 0.5625rem;
         transition: outline-color 0.2s;
     }
 
@@ -256,7 +256,7 @@
 
     .cover {
         position: absolute;
-        inset: -9px;
+        inset: -0.5625rem;
     }
 
     .cover:focus-visible {
@@ -265,8 +265,8 @@
 
     .badges {
         position: absolute;
-        left: -20px;
-        top: -20px;
+        left: -1.25rem;
+        top: -1.25rem;
         display: flex;
         gap: 2px;
     }
@@ -274,13 +274,13 @@
     .badge {
         display: grid;
         place-items: center;
-        width: 22px;
-        height: 22px;
+        width: 1.375rem;
+        height: 1.375rem;
         border: 1.5px solid var(--accent);
         border-radius: 50%;
         background: var(--bg);
         color: var(--accent-text);
-        font: 600 13px/1 "Instrument Sans", system-ui, sans-serif;
+        font: 600 0.8125rem/1 "Instrument Sans", system-ui, sans-serif;
         box-shadow: 0 1px 3px #14171f29;
     }
 
@@ -293,30 +293,30 @@
 
     /* The companion panel */
     .panel {
-        padding: 24px 20px;
+        padding: 1.5rem 1.25rem;
     }
 
     .logo {
         display: flex;
         align-items: center;
-        gap: 9px;
+        gap: 0.5625rem;
         font:
-            13px "JetBrains Mono",
+            0.8125rem "JetBrains Mono",
             monospace;
     }
 
     .logo::before {
         content: "";
-        width: 8px;
-        height: 8px;
+        width: 0.5rem;
+        height: 0.5rem;
         border-radius: 2px;
         background: var(--accent);
         transform: rotate(45deg);
     }
 
     .panel h3 {
-        margin: 10px 0 14px;
-        font-size: 17px;
+        margin: 0.625rem 0 0.875rem;
+        font-size: 1.0625rem;
         font-weight: 600;
         color: var(--ink);
     }
@@ -330,21 +330,21 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 14px;
+        margin-bottom: 0.875rem;
     }
 
     .modes {
         display: flex;
         padding: 3px;
-        border-radius: 10px;
+        border-radius: 0.625rem;
         background: var(--soft);
     }
 
     .modes button {
-        height: 34px;
-        padding: 0 14px;
-        border-radius: 7px;
-        font-size: 13px;
+        height: 2.125rem;
+        padding: 0 0.875rem;
+        border-radius: 0.4375rem;
+        font-size: 0.8125rem;
         font-weight: 600;
     }
 
@@ -355,47 +355,47 @@
     }
 
     .count {
-        font-size: 13px;
+        font-size: 0.8125rem;
         font-weight: 600;
         color: var(--ink);
     }
 
     .tip {
-        margin-bottom: 8px;
-        padding: 11px 13px;
-        border-radius: 12px;
+        margin-bottom: 0.5rem;
+        padding: 0.6875rem 0.8125rem;
+        border-radius: 0.75rem;
         background: var(--soft);
-        font-size: 13px;
+        font-size: 0.8125rem;
     }
 
     form {
-        margin: 8px 0;
-        padding: 12px;
+        margin: 0.5rem 0;
+        padding: 0.75rem;
         border: 1px solid var(--line);
-        border-radius: 13px;
-        box-shadow: 0 3px 14px #14171f0f;
+        border-radius: 0.8125rem;
+        box-shadow: 0 3px 0.875rem #14171f0f;
     }
 
     code {
         display: block;
-        padding: 6px 10px;
-        border-radius: 8px;
+        padding: 0.375rem 0.625rem;
+        border-radius: 0.5rem;
         background: var(--tint);
         color: var(--accent-text);
         font:
-            13px "JetBrains Mono",
+            0.8125rem "JetBrains Mono",
             monospace;
     }
 
     form input {
         width: 100%;
-        padding: 12px 2px 8px;
+        padding: 0.75rem 2px 0.5rem;
         border: 0;
         border-bottom: 1.5px solid var(--line);
         border-radius: 0;
         background: none;
         color: var(--ink);
-        font-size: 16px;
+        font-size: 1rem;
         font-weight: 600;
     }
 
@@ -413,36 +413,36 @@
     .actions {
         display: flex;
         justify-content: flex-end;
-        gap: 16px;
-        margin-top: 12px;
+        gap: 1rem;
+        margin-top: 0.75rem;
         font-weight: 600;
     }
 
     .save {
-        height: 36px;
-        padding: 0 18px;
-        border-radius: 11px;
+        height: 2.25rem;
+        padding: 0 1.125rem;
+        border-radius: 0.6875rem;
         background: var(--accent-text);
         color: var(--on-accent);
     }
 
     li {
         border: 1px solid transparent;
-        border-radius: 13px;
+        border-radius: 0.8125rem;
     }
 
     li.open {
         border-color: var(--line);
-        box-shadow: 0 3px 14px #14171f0f;
+        box-shadow: 0 3px 0.875rem #14171f0f;
     }
 
     .note {
         display: grid;
-        grid-template-columns: 24px minmax(0, 1fr) 14px;
-        gap: 3px 12px;
+        grid-template-columns: 1.5rem minmax(0, 1fr) 0.875rem;
+        gap: 3px 0.75rem;
         align-items: center;
         width: 100%;
-        padding: 12px;
+        padding: 0.75rem;
         text-align: left;
     }
 
@@ -453,24 +453,26 @@
     .number {
         display: grid;
         place-items: center;
-        width: 24px;
-        height: 24px;
+        width: 1.5rem;
+        height: 1.5rem;
         border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent);
         border-radius: 50%;
         color: var(--accent-text);
-        font-size: 13px;
+        font-size: 0.8125rem;
         font-weight: 600;
     }
 
     .snippet {
         grid-column: 2;
         overflow: hidden;
-        font-size: 13px;
+        font-size: 0.8125rem;
         text-overflow: ellipsis;
         white-space: nowrap;
     }
 
     svg {
+        width: 0.875rem;
+        height: 0.875rem;
         transition: transform 0.2s;
     }
 
@@ -480,24 +482,24 @@
 
     .body {
         display: grid;
-        gap: 8px;
+        gap: 0.5rem;
         justify-items: start;
-        padding: 0 12px 14px 48px;
+        padding: 0 0.75rem 0.875rem 3rem;
     }
 
     .reply {
-        padding-left: 12px;
+        padding-left: 0.75rem;
         border-left: 1px solid var(--line);
     }
 
     .reply b {
         display: block;
-        font-size: 13px;
+        font-size: 0.8125rem;
     }
 
     .body button {
-        min-height: 28px;
-        font-size: 13px;
+        min-height: 1.75rem;
+        font-size: 0.8125rem;
     }
 
     .body button:hover {

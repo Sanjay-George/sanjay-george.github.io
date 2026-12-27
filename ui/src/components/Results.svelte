@@ -1,8 +1,17 @@
 <script context="module">
-    import { writable } from "svelte/store";
+    import { readable, writable } from "svelte/store";
 
     // Shared by every role, so only one result is open at a time.
     export const open = writable(null);
+
+    // Large screens have room for every Why and How, so there is nothing to open.
+    const query = matchMedia("(min-width: 2200px)");
+    const wide = readable(query.matches, (set) => {
+        const update = () => set(query.matches);
+        update();
+        query.addEventListener("change", update);
+        return () => query.removeEventListener("change", update);
+    });
 </script>
 
 <script>
@@ -37,10 +46,16 @@
     });
 </script>
 
-<ul class="showcase">
+<ul class="showcase" class:wide={$wide}>
     {#each results as result, i}
-        <li class:shown={shown[i]} class:open={$open === result} bind:this={rows[i]}>
-            <button aria-expanded={$open === result} on:click={() => toggle(i)}>
+        <li class:shown={shown[i]} class:open={!$wide && $open === result} bind:this={rows[i]}>
+            <svelte:element
+                this={$wide ? "div" : "button"}
+                class="headline"
+                role={$wide ? undefined : "button"}
+                aria-expanded={$wide ? undefined : $open === result}
+                on:click={() => $wide || toggle(i)}
+            >
                 {#if result.value}
                     <span class="label">{result.label}</span>
                     <span class="change toggle">
@@ -56,8 +71,8 @@
                     <!-- The non-breaking space keeps the "+" on the same line as the last word. -->
                     <span class="label toggle">{result.label}&nbsp;</span>
                 {/if}
-            </button>
-            <dl hidden={$open !== result}>
+            </svelte:element>
+            <dl hidden={!$wide && $open !== result}>
                 <div><dt>Why</dt><dd>{result.why}</dd></div>
                 <div><dt>How</dt><dd>{result.how}</dd></div>
             </dl>
@@ -67,8 +82,11 @@
 
 <style>
     ul {
-        padding-left: 20px;
-        font-size: 15px;
+        display: grid;
+        gap: 0.625rem;
+        align-content: start;
+        padding-left: 1.25rem;
+        font-size: 0.9375rem;
     }
 
     li {
@@ -79,10 +97,10 @@
     li::before {
         content: "";
         position: absolute;
-        left: -20px;
-        top: 15px;
-        width: 7px;
-        height: 7px;
+        left: -1.25rem;
+        top: 0.9375rem;
+        width: 0.4375rem;
+        height: 0.4375rem;
         border: 1.5px solid var(--accent);
         transform: rotate(45deg);
         background: var(--bg);
@@ -94,19 +112,19 @@
         background: var(--accent);
     }
 
-    button {
+    .headline {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
-        column-gap: 12px;
-        min-height: 40px;
-        padding: 5px 0;
+        column-gap: 0.75rem;
+        min-height: 2.5rem;
+        padding: 0.3125rem 0;
         text-align: left;
     }
 
     /* As tall as the numbers, so every row lines up. */
     .label {
-        line-height: 28px;
+        line-height: 1.75rem;
     }
 
     .change {
@@ -114,21 +132,21 @@
     }
 
     .before {
-        font-size: 14px;
+        font-size: 0.875rem;
     }
 
     .to {
-        margin: 0 4px;
+        margin: 0 0.25rem;
     }
 
     b {
         display: inline-block;
-        font-size: 20px;
-        line-height: 28px;
+        font-size: 1.25rem;
+        line-height: 1.75rem;
         font-weight: 600;
         color: var(--accent);
         opacity: 0;
-        transform: translateX(-8px);
+        transform: translateX(-0.5rem);
         transition:
             opacity 0.5s 0.2s,
             transform 0.5s 0.2s;
@@ -142,7 +160,7 @@
     .toggle::after {
         content: "+";
         display: inline-block;
-        margin-left: 10px;
+        margin-left: 0.625rem;
         font-weight: 300;
         transition: transform 0.3s;
     }
@@ -152,19 +170,39 @@
     }
 
     button:hover .label,
-    .open .label {
+    .open .label,
+    .wide .label {
         color: var(--ink);
     }
 
     dl {
         display: grid;
-        gap: 12px;
-        padding: 4px 0 16px;
-        font-size: 14px;
+        gap: 0.75rem;
+        padding: 0.25rem 0 1rem;
+        font-size: 0.875rem;
     }
 
     dl[hidden] {
         display: none;
+    }
+
+    .wide {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.75rem 3.5rem;
+    }
+
+    /* The numbers go below the label, so they line up across columns. */
+    .wide .label {
+        flex-basis: 100%;
+        line-height: 1.5rem;
+    }
+
+    .wide .toggle::after {
+        content: none;
+    }
+
+    .wide dl {
+        padding-bottom: 0;
     }
 
     /* The longest result is wider than the smallest phones. */

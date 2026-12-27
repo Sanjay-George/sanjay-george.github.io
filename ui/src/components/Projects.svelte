@@ -47,21 +47,28 @@
 </section>
 
 <style>
+    /* Keeps the text next to its demo on wide screens. */
+    .tabs,
+    [role="tabpanel"] {
+        max-width: 80rem;
+        margin-inline: auto;
+    }
+
     .tabs {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-        max-width: 720px;
-        margin: 28px auto 32px;
+        gap: 1rem;
+        max-width: 45rem;
+        margin: 1.75rem auto 2rem;
     }
 
     button {
         display: flex;
         flex-direction: column;
         gap: 2px;
-        padding: 14px 20px;
+        padding: 0.875rem 1.25rem;
         border: 1px solid var(--line);
-        border-radius: 4px;
+        border-radius: 0.25rem;
         text-align: left;
         line-height: 1.45;
         transition: border-color 0.2s;
@@ -73,7 +80,7 @@
     }
 
     span {
-        font-size: 14px;
+        font-size: 0.875rem;
     }
 
     button:hover {
@@ -88,14 +95,21 @@
         color: var(--accent);
     }
 
+    /* As wide as Career Highlights. */
+    @media (min-width: 2200px) {
+        [role="tabpanel"] {
+            max-width: 88rem;
+        }
+    }
+
     @media (max-width: 900px) {
         .tabs {
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 0.625rem;
+            margin-bottom: 1.25rem;
         }
 
         button {
-            padding: 12px 14px;
+            padding: 0.75rem 0.875rem;
         }
     }
 

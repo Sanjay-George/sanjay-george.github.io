@@ -82,8 +82,8 @@
         Career Highlights
     </h1>
 
-    <div class="showcase max-w-5xl mx-auto">
-        <div class="my-5 sm:my-10 text-xl text-slate-500">
+    <div class="showcase career">
+        <div class="intro my-6 sm:my-12 text-xl text-slate-500">
             Software engineer with 7+ years of experience. I build simple, robust
             systems and foundations other developers build on.
         </div>
@@ -128,12 +128,17 @@
 </section>
 
 <style>
+    .career {
+        max-width: 64rem;
+        margin: 0 auto;
+    }
+
     .timeline {
         position: relative;
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        font-size: 15px;
-        line-height: 28px;
+        font-size: 0.9375rem;
+        line-height: 1.75rem;
     }
 
     /* The line, at the height of the dots. */
@@ -142,7 +147,7 @@
         position: absolute;
         left: 0;
         right: 0;
-        top: 41px;
+        top: 2.5625rem;
         height: 1px;
         background: #cbd5e1;
     }
@@ -155,12 +160,12 @@
 
     .dot {
         position: relative;
-        width: 13px;
-        height: 13px;
-        margin: 7px 0;
+        width: 0.8125rem;
+        height: 0.8125rem;
+        margin: 0.4375rem 0;
         border-radius: 50%;
         background: #cbd5e1;
-        box-shadow: 0 0 0 4px var(--bg);
+        box-shadow: 0 0 0 0.25rem var(--bg);
         transition:
             background 0.2s,
             transform 0.2s;
@@ -183,14 +188,14 @@
     /* All roles share one cell, so the page keeps its height when switching. */
     .roles {
         display: grid;
-        margin: 28px 0 32px;
+        margin: 2.75rem 0 1rem;
     }
 
     .role {
         grid-area: 1 / 1;
         display: grid;
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        gap: 8px 24px;
+        gap: 1rem 1.5rem;
         align-content: start;
         visibility: hidden;
         opacity: 0;
@@ -203,13 +208,29 @@
     }
 
     .role p {
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
 
     .role .description {
-        margin-top: 8px;
-        font-size: 16px;
+        margin-top: 1rem;
+        font-size: 1rem;
         color: var(--ink);
+    }
+
+    /* Room for the results in two columns, next to the role. */
+    @media (min-width: 2200px) {
+        .career {
+            max-width: 88rem;
+        }
+
+        .intro {
+            text-align: center;
+        }
+
+        .role {
+            grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+            column-gap: 4rem;
+        }
     }
 
     @media (max-width: 1100px) {

@@ -179,7 +179,7 @@ section {
 
 .section__pic-container {
     display: flex;
-    height: 400px;
+    height: 25rem;
     /* width: 400px; */
     margin: 0;
 }
@@ -411,4 +411,24 @@ article .icon {
 
 .email-icon {
     height: 2.5rem;
+}
+
+/* LARGE SCREENS (2K and up) */
+
+/* The layout gets wider (see About, Results and Projects), with only slightly larger text. */
+@media (min-width: 2200px) {
+    html {
+        font-size: 112.5%;
+    }
+
+    /* The next section shows too, instead of a large gap. Only the first and last screens stay full height. */
+    section:not(#profile, #contact) {
+        min-height: min(100vh, 56rem);
+    }
+}
+
+@media (min-width: 3000px) {
+    html {
+        font-size: 137.5%;
+    }
 }
