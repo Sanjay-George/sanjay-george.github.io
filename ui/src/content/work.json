@@ -79,10 +79,10 @@
         "title": "Projects",
         "documentIo": {
             "name": "Document.io",
-            "why": "Feedback on a web page gets lost in chats and screenshots.",
-            "what": "Notes pinned to the exact spot, on any website.",
-            "how": "A browser extension that your coding agent can read and answer too.",
-            "hint": "Try it: leave a note on the bakery page.",
+            "why": "Documentation about web apps gets lost in chats, screenshots, videos, and drifts",
+            "what": "You could pin your notes to the source, exact spot, any website.",
+            "how": "Document.io - A browser extension that your coding agent can read and answer too.",
+            "hint": "Try it: leave a note on the demo site.",
             "github": "https://github.com/Sanjay-George/document.io",
             "demo": {
                 "title": "Notes on this page",
@@ -101,7 +101,7 @@
                 "notes": [
                     {
                         "on": "text",
-                        "title": "Can this be shorter?",
+                        "title": "Shorten this.",
                         "reply": { "by": "Claude Code", "text": "Done. Cut it to one line." }
                     },
                     {
@@ -114,9 +114,9 @@
         },
         "deliveryPlanner": {
             "name": "Delivery Planner",
-            "why": "When projects share a team, finish dates are mostly guesses.",
-            "what": "Realistic schedules, and answers to \"what if?\"",
-            "how": "Timefold Solver tries many orders of work and keeps the best. Built with Java and Vue.",
+            "why": "When multiple projects share teams, delivery plans tend to be inefficient and finish dates are mostly guesses.",
+            "what": "You could input project efforts, team bandwidth, epic deadlines and get optimized realistic schedules",
+            "how": "Delivery Planner - Timefold Solver-based tool that gives you an optimal schedule and additionally lets you try \"what-if\" scenarios to drive decisions",
             "hint": "Try it: who would you hire?",
             "github": "https://github.com/Sanjay-George/delivery-planner",
             "demo": {

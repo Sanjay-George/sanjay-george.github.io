@@ -50,7 +50,7 @@
 <div class="layout">
     <div class="story">
         <dl><dt>Why</dt><dd>{project.why}</dd></dl>
-        <dl><dt>What</dt><dd>{project.what}</dd></dl>
+        <dl><dt>What If</dt><dd>{project.what}</dd></dl>
         <dl><dt>How</dt><dd>{project.how}</dd></dl>
         <p class="story-foot">
             <span>{project.hint}</span>
