@@ -46,6 +46,10 @@
     color: var(--ink);
 }
 
+.showcase .overview + .overview {
+    margin-top: 8px;
+}
+
 .showcase .story-foot {
     display: flex;
     flex-wrap: wrap;

@@ -80,8 +80,12 @@
         "documentIo": {
             "name": "Document.io",
             "tagline": "Pin notes to any website",
-            "overview": "A browser extension to pin your notes to any element on any site. Works well with your agent harness.",
-            "why": "Documentation about web apps gets lost in chats, screenshots and videos, and drifts.",
+            "overview": [
+                "A browser extension to pin your notes to any element on any site.",
+                "Easy to find notes right where they apply and to re-pin when the site changes.",
+                "Works well with your agent harness."
+            ],
+            "why": "Documentation about web apps gets lost in chats, screenshots and videos, and quickly goes out of date.",
             "hint": "Try it: leave a note on the sample page.",
             "github": "https://github.com/Sanjay-George/document.io",
             "demo": {
@@ -115,7 +119,11 @@
         "deliveryPlanner": {
             "name": "Delivery Planner",
             "tagline": "Plan projects across shared teams",
-            "overview": "A Timefold Solver-based tool that turns project efforts, team bandwidth and epic deadlines into an optimal schedule. Lets you try \"what-if\" scenarios to drive decisions.",
+            "overview": [
+                "A planning tool to get realistic finish dates for projects that share teams.",
+                "Easy to try \"what-if\" scenarios to drive decisions.",
+                "Built with Timefold Solver to optimize around efforts, team bandwidth and deadlines."
+            ],
             "why": "When multiple projects share teams, delivery plans tend to be inefficient and finish dates are mostly guesses.",
             "hint": "Try it: who would you hire?",
             "github": "https://github.com/Sanjay-George/delivery-planner",

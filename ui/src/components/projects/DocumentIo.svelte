@@ -51,7 +51,9 @@
     <div class="story">
         <div>
             <h3>{project.name}</h3>
-            <p class="overview">{project.overview}</p>
+            {#each project.overview as sentence}
+                <p class="overview">{sentence}</p>
+            {/each}
         </div>
         <dl><dt>Why</dt><dd>{project.why}</dd></dl>
         <p class="story-foot">
