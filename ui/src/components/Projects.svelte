@@ -31,11 +31,8 @@
                 aria-selected={current === id}
                 tabindex={current === id ? 0 : -1}
                 on:click={() => (current = id)}
-                on:keydown={onKeydown}
+                on:keydown={onKeydown}>{project.name}</button
             >
-                <b>{project.name}</b>
-                <span>{project.tagline}</span>
-            </button>
         {/each}
     </div>
 
@@ -47,52 +44,37 @@
 </section>
 
 <style>
-    /* Keeps the text next to its demo on wide screens. */
-    .tabs,
-    [role="tabpanel"] {
-        max-width: 80rem;
-        margin-inline: auto;
-    }
-
     .tabs {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-        max-width: 45rem;
-        margin: 1.75rem auto 2rem;
+        width: fit-content;
+        margin: 1.5rem auto 2rem;
+        border: 1px solid var(--line);
+        border-radius: 0.25rem;
     }
 
     button {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        padding: 0.875rem 1.25rem;
-        border: 1px solid var(--line);
-        border-radius: 0.25rem;
-        text-align: left;
-        line-height: 1.45;
-        transition: border-color 0.2s;
-    }
-
-    b {
+        min-height: 2.5rem;
+        padding: 0 1.5rem;
+        border-radius: 0.1875rem;
         font-weight: 600;
         color: var(--ink);
-    }
-
-    span {
-        font-size: 0.875rem;
+        transition: background-color 0.2s;
     }
 
     button:hover {
-        border-color: var(--mute);
+        background: #f8f8f9;
     }
 
     button[aria-selected="true"] {
-        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 8%, transparent);
+        color: var(--accent);
     }
 
-    button[aria-selected="true"] b {
-        color: var(--accent);
+    /* Keeps the text next to its demo on wide screens. */
+    [role="tabpanel"] {
+        max-width: 80rem;
+        margin-inline: auto;
     }
 
     /* As wide as Career Highlights. */
@@ -104,12 +86,14 @@
 
     @media (max-width: 900px) {
         .tabs {
-            gap: 0.625rem;
+            width: auto;
+            max-width: 30rem;
             margin-bottom: 1.25rem;
         }
 
         button {
-            padding: 0.75rem 0.875rem;
+            min-height: 2.75rem;
+            padding: 0 0.25rem;
         }
     }
 
